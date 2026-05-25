@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kota Aasrita</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #020c0e;
+  --bg2: #030f12;
+  --surface: #071518;
+  --surface2: #0a1e22;
+  --border: #0e2e34;
+  --accent: #0e9b8a;
+  --accent2: #00d4b8;
+  --accent3: #4ecdc4;
+  --gold: #f0c040;
+  --gold2: #ffd700;
+  --text: #d8f0ee;
+  --muted: #3a6068;
+  --soft: #7ab8b2;
+  --nav-bg: rgba(2,12,14,0.97);
+}
+
+[data-theme="light"] {
+  --bg: #fafbff;
+  --bg2: #f0f4ff;
+  --surface: #ffffff;
+  --surface2: #f5f0ff;
+  --border: #e0d8f8;
+  --accent: #7c3aed;
+  --accent2: #ec4899;
+  --accent3: #f59e0b;
+  --gold: #7c3aed;
+  --gold2: #a855f7;
+  --text: #1a1a2e;
+  --muted: #7b6ea0;
+  --soft: #4a4070;
+  --nav-bg: rgba(250,251,255,0.97);
+}
+
+[data-theme="light"] .hero-name .last {
+  background: none !important;
+  -webkit-text-fill-color: #1a1a2e !important;
+  color: #1a1a2e !important;
+  animation: none !important;
+}
+[data-theme="light"] .section-label {
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .section-label::before { background: linear-gradient(90deg,#ff6b6b,#feca57); }
+[data-theme="light"] .hero-eyebrow {
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .hero-eyebrow::before { background: linear-gradient(90deg,#ff6b6b,#feca57); }
+[data-theme="light"] .stat-num {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .project-card::before {
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3) !important;
+}
+[data-theme="light"] .project-card:hover {
+  border-color: rgba(124,58,237,0.3) !important;
+  box-shadow: 0 20px 40px rgba(124,58,237,0.1) !important;
+}
+[data-theme="light"] .tag-teal { background:rgba(72,219,251,0.15); color:#0891b2; border-color:rgba(72,219,251,0.3); }
+[data-theme="light"] .tag-gold { background:rgba(124,58,237,0.1); color:#7c3aed; border-color:rgba(124,58,237,0.2); }
+[data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  box-shadow: 0 0 30px rgba(124,58,237,0.3);
+}
+[data-theme="light"] .btn-primary:hover {
+  background: linear-gradient(135deg, #6d28d9, #db2777);
+  box-shadow: 0 0 50px rgba(124,58,237,0.4);
+}
+[data-theme="light"] .skill-group:hover { border-color: rgba(124,58,237,0.3); }
+[data-theme="light"] .skill-group-name {
+  background: linear-gradient(90deg, #7c3aed, #ec4899, #f59e0b);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .nav-logo {
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .footer-left {
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .stat-card::after { background: linear-gradient(180deg, #ff6b6b, #feca57, #48dbfb); }
+[data-theme="light"] .project-link:hover { color:#7c3aed; border-color:#7c3aed; }
+[data-theme="light"] .nav-links a:hover { color:#7c3aed; }
+
+@keyframes rainbowShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.theme-toggle {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  cursor: none; display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.theme-toggle:hover { transform: scale(1.15) rotate(20deg); }
+[data-theme="light"] .theme-toggle { background:#fff; border-color:#e0d8f8; box-shadow:0 4px 20px rgba(124,58,237,0.15); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cursor-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  width: 18px; height: 18px;
+  transform: translate(-50%, -50%);
+}
+.trail-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: trailFade 0.7s ease forwards;
+}
+@keyframes trailFade {
+  0%   { opacity: 0.95; transform: translate(-50%,-50%) scale(1); }
+  100% { opacity: 0;    transform: translate(-50%,-50%) scale(0); }
+}
+
+/* CANVAS */
+#bg-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%; z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.8rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(180deg, var(--nav-bg) 0%, transparent 100%);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-style: italic;
+  color: var(--accent2); letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; color: var(--muted);
+  text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: color 0.2s; cursor: none;
+}
+.nav-links a:hover { color: var(--accent2); }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  position: relative; z-index: 1; padding: 0 4rem;
+}
+.hero-inner { max-width: 900px; }
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; color: var(--gold);
+  letter-spacing: 0.25em; text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.hero-eyebrow::before { content:''; width:30px; height:1px; background:var(--gold); }
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 10vw, 8.5rem);
+  font-weight: 900; line-height: 0.9; letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.7s ease 0.3s forwards;
+}
+.hero-name .first { color: var(--text); }
+.hero-name .last {
+  display: block;
+  background: linear-gradient(135deg, var(--accent2), #00f5d4, var(--accent3));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 1.05rem; color: var(--soft); line-height: 1.9;
+  max-width: 540px; margin-bottom: 3rem; font-weight: 300;
+  opacity: 0; animation: fadeUp 0.7s ease 0.5s forwards;
+}
+.hero-desc strong { color: var(--text); font-weight: 600; }
+
+.hero-cta {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.7s ease 0.7s forwards;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem; letter-spacing: 0.08em;
+  text-decoration: none; border-radius: 3px;
+  transition: all 0.25s ease; cursor: none;
+}
+.btn-primary {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 0 30px rgba(14,155,138,0.3);
+}
+.btn-primary:hover {
+  background: #10b89f; transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(14,155,138,0.5);
+}
+.btn-ghost {
+  border: 1px solid var(--border); color: var(--soft);
+  background: rgba(255,255,255,0.02);
+}
+.btn-ghost:hover {
+  border-color: var(--accent2); color: var(--text);
+  transform: translateY(-2px); background: rgba(0,212,184,0.05);
+}
+
+.scroll-hint {
+  position: absolute; bottom: 3rem; left: 4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; color: var(--muted);
+  letter-spacing: 0.15em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.75rem;
+  opacity: 0; animation: fadeUp 0.7s ease 1s forwards;
+}
+.scroll-line {
+  width: 40px; height: 1px; background: var(--muted);
+  animation: scrollAnim 2s ease infinite;
+}
+@keyframes scrollAnim {
+  0%,100% { transform:scaleX(1); opacity:0.4; }
+  50%      { transform:scaleX(1.5); opacity:1; }
+}
+
+/* SECTIONS */
+section { padding: 7rem 4rem; position: relative; z-index: 1; }
+
+.section-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 7rem; font-weight: 900; font-style: italic;
+  color: rgba(0,212,184,0.04);
+  position: absolute; top: 3rem; right: 4rem;
+  line-height: 1; pointer-events: none; user-select: none;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; color: var(--gold);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.section-label::before { content:''; width:20px; height:1px; background:var(--gold); }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900; letter-spacing: -0.02em;
+  margin-bottom: 4rem; line-height: 1.05; color: var(--text);
+}
+
+/* ABOUT */
+.about-layout {
+  display: grid; grid-template-columns: 1.2fr 0.8fr;
+  gap: 5rem; align-items: start; max-width: 1100px;
+}
+.about-text { font-size: 1rem; color: var(--soft); line-height: 2; font-weight: 300; }
+.about-text p { margin-bottom: 1.2rem; }
+.about-text strong { color: var(--text); font-weight: 600; }
+
+.about-sidebar { display: flex; flex-direction: column; gap: 1px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1.5rem 2rem; position: relative; overflow: hidden;
+  transition: border-color 0.3s;
+}
+.stat-card::after {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+  background: linear-gradient(180deg, var(--gold), var(--accent2));
+  transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s ease;
+}
+.stat-card:hover { border-color: rgba(0,212,184,0.25); }
+.stat-card:hover::after { transform: scaleY(1); }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900; color: var(--accent2);
+  line-height: 1; margin-bottom: 0.3rem;
+}
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem; max-width: 1200px;
+}
+
+.project-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.75rem;
+  transition: all 0.3s ease; position: relative;
+  overflow: hidden; cursor: none;
+}
+.project-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--accent2), var(--gold));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+}
+.project-card:hover {
+  border-color: rgba(0,212,184,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+.project-card:hover::before { transform: scaleX(1); }
+
+.project-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 0.75rem;
+}
+.project-name {
+  font-size: 1rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em;
+}
+.project-links { display: flex; gap: 0.5rem; }
+.project-link {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.75rem; font-family: 'JetBrains Mono', monospace;
+  padding: 0.2rem 0.5rem; border: 1px solid var(--border);
+  border-radius: 3px; transition: all 0.2s; cursor: none;
+}
+.project-link:hover { color: var(--accent2); border-color: var(--accent2); }
+.project-link.private-badge {
+  color: var(--muted); font-style: italic; cursor: default;
+  opacity: 0.6;
+}
+
+.project-desc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem;
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; padding: 0.2rem 0.6rem;
+  border-radius: 3px; letter-spacing: 0.05em;
+}
+.tag-teal  { background: rgba(0,212,184,0.1);  color: var(--accent2); }
+.tag-gold  { background: rgba(240,192,64,0.1); color: var(--gold); }
+.tag-dim   { background: rgba(255,255,255,0.04); color: var(--muted); }
+
+/* SKILLS */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.skill-group {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.25rem;
+  transition: border-color 0.2s;
+}
+.skill-group:hover { border-color: rgba(0,212,184,0.2); }
+.skill-group-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; color: var(--gold);
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.skill-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skill-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; color: var(--soft);
+  padding: 0.2rem 0.5rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 3px; border: 1px solid var(--border);
+}
+
+/* CONTACT */
+.contact-wrap { max-width: 700px; margin: 0 auto; text-align: center; }
+.contact-wrap .section-label { justify-content: center; }
+.contact-wrap .section-label::before { display: none; }
+.contact-sub {
+  font-size: 1rem; color: var(--soft); line-height: 1.9;
+  font-weight: 300; margin-bottom: 3rem;
+}
+.contact-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+/* FOOTER */
+footer {
+  padding: 2.5rem 4rem; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 1;
+}
+.footer-left {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1rem; color: var(--muted);
+}
+.footer-right {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+.loading-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.75rem;
+  animation: shimmer 1.5s ease infinite;
+}
+.loading-line { height:10px; background:var(--border); border-radius:3px; margin-bottom:0.8rem; }
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+@media(max-width:768px){
+  nav{padding:1.5rem 2rem;}
+  .nav-links{display:none;}
+  section{padding:5rem 2rem;}
+  .hero{padding:0 2rem;}
+  .about-layout{grid-template-columns:1fr;gap:3rem;}
+  footer{padding:2rem;flex-direction:column;gap:1rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<svg id="cursor-star" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="10,1 12.3,7.7 19,10 12.3,12.3 10,19 7.7,12.3 1,10 7.7,7.7"
+    fill="#f0c040" filter="url(#glow)"/>
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <div class="nav-logo">Aasrita</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Full-Stack Engineer &amp; AI Builder</div>
+    <h1 class="hero-name">
+      <span class="first">Kota</span>
+      <span class="last">Aasrita</span>
+    </h1>
+    <p class="hero-desc">
+      Builds <strong>end to end</strong> — real-time systems, REST APIs,
+      React frontends, and AI-integrated backends.<br>
+      IIIT Sri City &nbsp;·&nbsp; AI &amp; Data Science &nbsp;·&nbsp; <strong>GSSoC '26</strong>
+    </p>
+    <div class="hero-cta">
+      <a href="https://github.com/Aasritha6" target="_blank" class="btn btn-primary">GitHub →</a>
+      <a href="https://linkedin.com/in/aasritha-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="mailto:aasrita.k24@iiits.in" class="btn btn-ghost">Email</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="scroll-line"></span>scroll to explore</div>
+  <div class="section-number">00</div>
+</section>
+
+<section id="about">
+  <div class="section-number">01</div>
+  <div class="section-label reveal">about me</div>
+  <h2 class="section-title reveal">Who I am</h2>
+  <div class="about-layout">
+    <div class="about-text reveal">
+      <p>Second-year student at <strong>IIIT Sri City</strong> studying AI and Data Science. I build things that work — from multiplayer real-time apps to multi-agent AI systems.</p>
+      <p>I gravitate toward <strong>problems with real engineering depth</strong> — not just scaffolding APIs, but thinking about system design, data flow, and architecture.</p>
+      <p>Currently exploring ML and data science, with an <strong>ongoing research project</strong> in the works. Contributing to open source through <strong>GSSoC '26</strong> — writing real PRs in real codebases.</p>
+      <p>I like products that are actually useful, systems that are actually interesting, and code that doesn't fall apart.</p>
+    </div>
+    <div class="about-sidebar reveal">
+      <div class="stat-card"><div class="stat-num">8.3</div><div class="stat-label">CGPA / 10 · Sem 3</div></div>
+      <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">shipped projects</div></div>
+      <div class="stat-card"><div class="stat-num">2nd</div><div class="stat-label">Women's Track · Web3SSH</div></div>
+      <div class="stat-card"><div class="stat-num">GSSoC</div><div class="stat-label">'26 open source contributor</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-number">02</div>
+  <div class="section-label reveal">projects</div>
+  <h2 class="section-title reveal">Things I've built</h2>
+  <div class="projects-grid" id="projects-grid">
+    <div class="loading-card"><div class="loading-line" style="width:55%"></div><div class="loading-line" style="width:90%"></div><div class="loading-line" style="width:70%"></div></div>
+    <div class="loading-card"><div class="loading-line" style="width:45%"></div><div class="loading-line" style="width:85%"></div><div class="loading-line" style="width:65%"></div></div>
+    <div class="loading-card"><div class="loading-line" style="width:60%"></div><div class="loading-line" style="width:80%"></div><div class="loading-line" style="width:75%"></div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-number">03</div>
+  <div class="section-label reveal">skills</div>
+  <h2 class="section-title reveal">Stack</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-name">Languages</div>
+      <div class="skill-items">
+        <span class="skill-item">Python</span><span class="skill-item">TypeScript</span>
+        <span class="skill-item">JavaScript</span><span class="skill-item">SQL</span>
+        <span class="skill-item">Java</span><span class="skill-item">C++</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Frontend</div>
+      <div class="skill-items">
+        <span class="skill-item">React</span><span class="skill-item">Next.js</span>
+        <span class="skill-item">Tailwind</span><span class="skill-item">Framer Motion</span>
+        <span class="skill-item">Vite</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Backend</div>
+      <div class="skill-items">
+        <span class="skill-item">FastAPI</span><span class="skill-item">Node.js</span>
+        <span class="skill-item">tRPC</span><span class="skill-item">WebSockets</span>
+        <span class="skill-item">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">AI / ML</div>
+      <div class="skill-items">
+        <span class="skill-item">LangChain</span><span class="skill-item">CrewAI</span>
+        <span class="skill-item">RAG</span><span class="skill-item">FAISS</span>
+        <span class="skill-item">scikit-learn</span><span class="skill-item">TensorFlow</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Databases</div>
+      <div class="skill-items">
+        <span class="skill-item">PostgreSQL</span><span class="skill-item">MongoDB</span>
+        <span class="skill-item">Redis</span><span class="skill-item">SQLite</span>
+        <span class="skill-item">Weaviate</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Tools</div>
+      <div class="skill-items">
+        <span class="skill-item">Docker</span><span class="skill-item">Git</span>
+        <span class="skill-item">Prisma</span><span class="skill-item">pytest</span>
+        <span class="skill-item">Linux</span><span class="skill-item">JWT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-number">04</div>
+  <div class="contact-wrap">
+    <div class="section-label reveal">contact</div>
+    <h2 class="section-title reveal">Let's talk</h2>
+    <p class="contact-sub reveal">Open to internships, collaborations,<br>and interesting problems worth solving.</p>
+    <div class="contact-btns reveal">
+      <a href="mailto:aasrita.k24@iiits.in" class="btn btn-primary">aasrita.k24@iiits.in</a>
+      <a href="https://github.com/Aasritha6" target="_blank" class="btn btn-ghost">GitHub</a>
+      <a href="https://linkedin.com/in/aasritha-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">Kota Aasrita</div>
+  <div class="footer-right">IIIT Sri City · 2026</div>
+</footer>
+
+<!-- ✅ FIX: Button is now ABOVE the <script> so the DOM element exists when JS runs -->
+<button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+
+<script>
+// GOLDEN STAR CURSOR + SHOOTING TRAIL
+const cursorStar = document.getElementById('cursor-star');
+let mx=0, my=0, px=0, py=0, lastTrail=0;
+
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  cursorStar.style.left = mx+'px';
+  cursorStar.style.top  = my+'px';
+  const now = Date.now();
+  if(now - lastTrail > 16) {
+    lastTrail = now;
+    const dx=mx-px, dy=my-py;
+    const speed = Math.sqrt(dx*dx+dy*dy);
+    if(speed > 2) {
+      const count = Math.min(Math.floor(speed/6), 8);
+      for(let i=0; i<count; i++) {
+        spawnTrail(px+dx*(i/count), py+dy*(i/count), speed);
+      }
+    }
+    px=mx; py=my;
+  }
+});
+
+function spawnTrail(x, y, speed) {
+  const p = document.createElement('div');
+  p.className = 'trail-particle';
+  const size = Math.random()*4+1.5;
+  const colors = ['#f0c040','#ffd700','#ffe680','#ffb700','#fff0a0'];
+  const dur = 0.35 + Math.random()*0.35;
+  p.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    box-shadow:0 0 ${size*3}px ${colors[0]};
+    animation-duration:${dur}s;`;
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(), dur*1000+100);
+}
+
+// CANVAS — peacock palette
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, stars=[], nebula=[], shooters=[], glitchers=[], t=0;
+let canvasMode='dark';
+let blings=[];
+
+// ── RAINBOW BLINGS ────────────────────────────────────────────
+function spawnBling() {
+  blings.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    hue: Math.random() * 360,
+    maxR: 1 + Math.random() * 2.5,
+    r: 0,
+    alpha: 0,
+    phase: 'in',
+    speed: 0.04 + Math.random() * 0.05,
+    arms: Math.random() < 0.5 ? 4 : 6,
+    rot: Math.random() * Math.PI,
+  });
+}
+
+function resize() {
+  W=canvas.width=window.innerWidth;
+  H=canvas.height=window.innerHeight;
+  initScene();
+}
+
+function initScene() {
+  stars = Array.from({length:280}, ()=>({
+    x: Math.random()*W, y: Math.random()*H,
+    r: Math.random()*1.8+0.15,
+    phase: Math.random()*Math.PI*2,
+    speed: Math.random()*0.025+0.005,
+    hue: 160+Math.random()*60,
+    bright: Math.random(),
+    blinkType: Math.floor(Math.random()*3),
+  }));
+
+  glitchers = Array.from({length:18}, ()=>({
+    x: Math.random()*W, y: Math.random()*H,
+    r: Math.random()*2.5+1.5,
+    phase: Math.random()*Math.PI*2,
+    speed: Math.random()*0.08+0.04,
+    hue: Math.random()<0.5 ? 50 : 175,
+  }));
+
+  nebula = [
+    {x:W*0.1,  y:H*0.2,  r:420, h:175, sat:80, pulse:0, pSpeed:0.008},
+    {x:W*0.88, y:H*0.55, r:350, h:195, sat:90, pulse:0, pSpeed:0.012},
+    {x:W*0.5,  y:H*0.9,  r:380, h:162, sat:70, pulse:0, pSpeed:0.006},
+    {x:W*0.65, y:H*0.15, r:260, h:185, sat:75, pulse:0, pSpeed:0.01},
+  ];
+  blings = [];
+}
+
+function spawnShooter() {
+  const fromTop = Math.random() < 0.7;
+  shooters.push({
+    x: Math.random()*W,
+    y: fromTop ? 0 : Math.random()*H*0.3,
+    vx: (Math.random()-0.3)*8,
+    vy: Math.random()*6+3,
+    len: Math.random()*120+80,
+    life: 1,
+    decay: Math.random()*0.02+0.015,
+    hue: canvasMode==='light' ? Math.random()*360 : (Math.random()<0.4 ? 50 : 175),
+  });
+}
+
+function draw() {
+  t++;
+  if(t % 90 === 0 && shooters.length < 4) spawnShooter();
+  if(Math.random() < 0.003 && shooters.length < 6) spawnShooter();
+
+  // Light-mode rainbow effects
+  if(canvasMode === 'light') {
+    if(Math.random() < 0.04 && blings.length < 40) spawnBling();
+  }
+
+  ctx.clearRect(0,0,W,H);
+
+  if(canvasMode==='light') {
+    const bg=ctx.createRadialGradient(W*0.5,H*0.3,0,W*0.5,H*0.5,Math.max(W,H)*0.9);
+    bg.addColorStop(0,'#fdf0ff');
+    bg.addColorStop(0.4,'#fff5fb');
+    bg.addColorStop(0.7,'#f0f8ff');
+    bg.addColorStop(1,'#f5fff8');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  } else {
+    const bg=ctx.createRadialGradient(W*0.5,H*0.3,0,W*0.5,H*0.5,Math.max(W,H)*0.9);
+    bg.addColorStop(0,'#061618');
+    bg.addColorStop(0.5,'#040e10');
+    bg.addColorStop(1,'#020c0e');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  }
+
+  const rainbowHues = [0,45,90,180,270,320];
+  nebula.forEach((n,i)=>{
+    n.pulse += n.pSpeed;
+    const pulseA = canvasMode==='light' ? 0.06+Math.sin(n.pulse)*0.035 : 0.025+Math.sin(n.pulse)*0.018;
+    const pulseR = n.r + Math.sin(n.pulse*0.7)*40;
+    const hue = canvasMode==='light' ? (rainbowHues[i%rainbowHues.length] + t*0.08) % 360 : n.h;
+    const sat = canvasMode==='light' ? 95 : n.sat;
+    const lig = canvasMode==='light' ? 62 : 40;
+    const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,pulseR);
+    g.addColorStop(0,`hsla(${hue},${sat}%,${lig}%,${pulseA*2.2})`);
+    g.addColorStop(0.4,`hsla(${hue},${sat}%,${lig-10}%,${pulseA})`);
+    g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;
+    ctx.beginPath(); ctx.arc(n.x,n.y,pulseR,0,Math.PI*2); ctx.fill();
+  });
+
+  // ── DRAW BLINGS ──
+  blings = blings.filter(b => !(b.phase==='out' && b.alpha<=0));
+  blings.forEach(b => {
+    if(b.phase==='in') {
+      b.r = Math.min(b.r + b.speed * b.maxR, b.maxR);
+      b.alpha = Math.min(b.alpha + b.speed * 1.2, 0.55);
+      if(b.r >= b.maxR) b.phase='out';
+    } else {
+      b.r = Math.max(b.r - b.speed * 0.5 * b.maxR, 0);
+      b.alpha = Math.max(b.alpha - b.speed * 0.7, 0);
+    }
+    if(b.alpha <= 0.02) return;
+
+    const hue = (b.hue + t * 0.4) % 360;
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.rot + t * 0.008);
+    ctx.globalAlpha = b.alpha * 0.6;
+    ctx.shadowBlur = b.r * 4;
+    ctx.shadowColor = `hsla(${hue},85%,65%,0.5)`;
+    ctx.strokeStyle = `hsla(${hue},80%,60%,1)`;
+    ctx.lineWidth = 0.9;
+    ctx.lineCap = 'round';
+    for(let i=0; i < b.arms; i++) {
+      const angle = (Math.PI * 2 / b.arms) * i;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(angle)*b.r*2, Math.sin(angle)*b.r*2);
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0,0,b.r*0.35,0,Math.PI*2);
+    ctx.fillStyle = `hsla(${hue},90%,80%,0.8)`;
+    ctx.fill();
+    ctx.shadowBlur=0;
+    ctx.globalAlpha=1;
+    ctx.restore();
+  });
+
+  shooters = shooters.filter(s=>s.life>0);
+  shooters.forEach(s=>{
+    s.x+=s.vx; s.y+=s.vy; s.life-=s.decay;
+    if(s.life<=0) return;
+    const tailX = s.x - s.vx*(s.len/Math.sqrt(s.vx*s.vx+s.vy*s.vy));
+    const tailY = s.y - s.vy*(s.len/Math.sqrt(s.vx*s.vx+s.vy*s.vy));
+    const grad = ctx.createLinearGradient(tailX,tailY,s.x,s.y);
+    grad.addColorStop(0,'transparent');
+    grad.addColorStop(0.6,`hsla(${s.hue},90%,${canvasMode==='light'?55:70}%,${s.life*0.3})`);
+    grad.addColorStop(1,`hsla(${s.hue},100%,${canvasMode==='light'?60:90}%,${s.life})`);
+    ctx.beginPath();
+    ctx.moveTo(tailX,tailY); ctx.lineTo(s.x,s.y);
+    ctx.strokeStyle=grad; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(s.x,s.y,2,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${s.hue},100%,${canvasMode==='light'?60:90}%,${s.life})`;
+    ctx.fill();
+  });
+
+  stars.forEach(s=>{
+    s.phase += s.speed;
+    let op;
+    if(s.blinkType===0) op = (Math.sin(s.phase)+1)/2*0.7+0.05;
+    else if(s.blinkType===1) op = (Math.sin(s.phase*3)+1)/2*0.8+0.1;
+    else op = Math.sin(s.phase*6)>0.3 ? 0.9 : 0.05;
+
+    if(s.bright>0.92) op = Math.min(op*2.5, 1);
+
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+    if(s.bright>0.85 && op>0.5) {
+      ctx.shadowBlur = s.r*8;
+      ctx.shadowColor = `hsla(${canvasMode==='light'?(s.hue+t*0.1)%360:s.hue},80%,70%,0.8)`;
+    } else {
+      ctx.shadowBlur = 0;
+    }
+    const starHue = canvasMode==='light' ? (s.hue + t*0.1) % 360 : s.hue;
+    const starLig = canvasMode==='light' ? 45 : 85;
+    const starSat = canvasMode==='light' ? 90 : 65;
+    ctx.fillStyle=`hsla(${starHue},${starSat}%,${starLig}%,${op})`;
+    ctx.fill();
+    ctx.shadowBlur=0;
+  });
+
+  glitchers.forEach(s=>{
+    s.phase += s.speed;
+    const op = Math.pow(Math.max(0,Math.sin(s.phase)), 3) * 0.95;
+    if(op < 0.05) return;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.shadowBlur = s.r*12;
+    ctx.shadowColor = `hsla(${s.hue},100%,70%,${op})`;
+    ctx.fillStyle = `hsla(${s.hue},100%,90%,${op})`;
+    ctx.fill();
+    ctx.shadowBlur=0;
+  });
+
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize',resize);
+resize(); draw();
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// PROJECTS
+const PROJECTS = [
+  {
+    name:'Forge',
+    gh:'https://github.com/Aasritha6/Forge',
+    live:null, private:false,
+    desc:'Multiplayer collaborative workspace with Y.js CRDT-based editing, Socket.io WebSocket server, Redis adapter, RAG-powered AI chat, and semantic document linking.',
+    tags:[['Next.js','teal'],['WebSockets','teal'],['Y.js CRDTs','gold'],['RAG','gold'],['Docker','dim']],
+  },
+  {
+    name:'Helix-AI',
+    gh:'https://github.com/Aasritha6/Helix-AI',
+    live:null, private:false,
+    desc:'Production multi-agent platform with FAISS RAG, FastAPI backend, CrewAI orchestration, dual memory system, and React/TypeScript metrics dashboard.',
+    tags:[['FastAPI','teal'],['LangChain','teal'],['FAISS','gold'],['Multi-Agent','gold'],['Docker','dim']],
+  },
+  {
+    name:'StudyChingu',
+    gh:'https://github.com/Aasritha6/StudyChingu',
+    live:'https://studychingu.streamlit.app', private:false,
+    desc:'Live AI study assistant with CSP scheduling algorithm, forward-chaining rule engine, RAG over PDFs, and Groq/Llama-3.3-70B backend. Deployed on Streamlit Cloud.',
+    tags:[['Groq / Llama','teal'],['RAG','teal'],['CSP Algorithm','gold'],['Streamlit','dim']],
+  },
+  {
+    name:'Hoshiko',
+    gh:null, live:null, private:true,
+    desc:'Immersive React/TypeScript SPA with canvas-based animated star fields, 3D Memory Galaxy view, constellation overlays, and Framer Motion multi-stage reveal sequences.',
+    tags:[['React','teal'],['TypeScript','teal'],['Canvas API','gold'],['Framer Motion','dim']],
+  },
+];
+
+function tagClass(t){ return {teal:'tag-teal',gold:'tag-gold',dim:'tag-dim'}[t]||'tag-dim'; }
+
+function renderProjects(){
+  const grid=document.getElementById('projects-grid');
+  grid.innerHTML=PROJECTS.map(p=>`
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-name">${p.name}</div>
+        <div class="project-links">
+          ${p.private
+            ? `<span class="project-link private-badge">private</span>`
+            : `<a href="${p.gh}" target="_blank" class="project-link">GitHub</a>`}
+          ${p.live ? `<a href="${p.live}" target="_blank" class="project-link">Live ↗</a>` : ''}
+        </div>
+      </div>
+      <p class="project-desc">${p.desc}</p>
+      <div class="project-tags">
+        ${p.tags.map(([t,c])=>`<span class="tag ${tagClass(c)}">${t}</span>`).join('')}
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+
+renderProjects();
+
+// ✅ FIX: themeToggle is now in the DOM before this script runs
+const themeToggle = document.getElementById('themeToggle');
+const rootEl = document.documentElement;
+let isDark = true;
+rootEl.setAttribute('data-theme', 'dark');
+
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  rootEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeToggle.textContent = isDark ? '🌙' : '🌈';
+  canvasMode = isDark ? 'dark' : 'light';
+  if(isDark) { blings = []; }
+});
+</script>
+</body>
+</html>
