@@ -104,7 +104,7 @@
   position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
   width: 48px; height: 48px; border-radius: 50%;
   border: 1px solid var(--border); background: var(--surface);
-  cursor: none; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
   font-size: 1.3rem; transition: all 0.3s ease;
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
@@ -118,7 +118,6 @@ body {
   color: var(--text);
   font-family: 'Space Grotesk', sans-serif;
   overflow-x: hidden;
-  cursor: none;
 }
 
 /* CURSOR */
@@ -165,7 +164,7 @@ nav {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem; color: var(--muted);
   text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase;
-  transition: color 0.2s; cursor: none;
+  transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--accent2); }
 
@@ -219,7 +218,7 @@ nav {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem; letter-spacing: 0.08em;
   text-decoration: none; border-radius: 3px;
-  transition: all 0.25s ease; cursor: none;
+  transition: all 0.25s ease;
 }
 .btn-primary {
   background: var(--accent); color: #fff;
@@ -318,7 +317,7 @@ section { padding: 7rem 4rem; position: relative; z-index: 1; }
 /* PROJECTS */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 1.5rem; max-width: 1200px;
 }
 
@@ -326,7 +325,7 @@ section { padding: 7rem 4rem; position: relative; z-index: 1; }
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 1.75rem;
   transition: all 0.3s ease; position: relative;
-  overflow: hidden; cursor: none;
+  overflow: hidden;
 }
 .project-card::before {
   content:''; position:absolute; top:0; left:0; right:0; height:2px;
@@ -352,7 +351,7 @@ section { padding: 7rem 4rem; position: relative; z-index: 1; }
   color: var(--muted); text-decoration: none;
   font-size: 0.75rem; font-family: 'JetBrains Mono', monospace;
   padding: 0.2rem 0.5rem; border: 1px solid var(--border);
-  border-radius: 3px; transition: all 0.2s; cursor: none;
+  border-radius: 3px; transition: all 0.2s;
 }
 .project-link:hover { color: var(--accent2); border-color: var(--accent2); }
 .project-link.private-badge {
@@ -445,8 +444,9 @@ footer {
 @keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
 
 @media(max-width:768px){
-  nav{padding:1.5rem 2rem;}
-  .nav-links{display:none;}
+  nav{padding:1rem 2rem;flex-wrap:wrap;gap:0.5rem 1.5rem;background:var(--nav-bg);}
+  .nav-links{gap:1rem;}
+  .nav-links a{font-size:0.68rem;letter-spacing:0.04em;}
   section{padding:5rem 2rem;}
   .hero{padding:0 2rem;}
   .about-layout{grid-template-columns:1fr;gap:3rem;}
@@ -493,7 +493,7 @@ footer {
     </p>
     <div class="hero-cta">
       <a href="https://github.com/Aasritha6" target="_blank" class="btn btn-primary">GitHub →</a>
-      <a href="https://linkedin.com/in/aasritha-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://linkedin.com/in/aasrita-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
       <a href="mailto:aasrita.k24@iiits.in" class="btn btn-ghost">Email</a>
     </div>
   </div>
@@ -507,15 +507,14 @@ footer {
   <h2 class="section-title reveal">Who I am</h2>
   <div class="about-layout">
     <div class="about-text reveal">
-      <p>Second-year student at <strong>IIIT Sri City</strong> studying AI and Data Science. I build things that work — from multiplayer real-time apps to multi-agent AI systems.</p>
+      <p>Third-year student at <strong>IIIT Sri City</strong> studying AI and Data Science. I build things that work — from AI agent workflows to market-data analysis.</p>
       <p>I gravitate toward <strong>problems with real engineering depth</strong> — not just scaffolding APIs, but thinking about system design, data flow, and architecture.</p>
       <p>Currently exploring ML and data science, with an <strong>ongoing research project</strong> in the works. Contributing to open source through <strong>GSSoC '26</strong> — writing real PRs in real codebases.</p>
       <p>I like products that are actually useful, systems that are actually interesting, and code that doesn't fall apart.</p>
     </div>
     <div class="about-sidebar reveal">
-      <div class="stat-card"><div class="stat-num">8.3</div><div class="stat-label">CGPA / 10 · Sem 3</div></div>
-      <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">shipped projects</div></div>
-      <div class="stat-card"><div class="stat-num">2nd</div><div class="stat-label">Women's Track · Web3SSH</div></div>
+      <div class="stat-card"><div class="stat-num">8.43</div><div class="stat-label">CGPA / 10 · Sem 4</div></div>
+      <div class="stat-card"><div class="stat-num">2nd Runner-Up</div><div class="stat-label">Women's Track · Web3SSH</div></div>
       <div class="stat-card"><div class="stat-num">GSSoC</div><div class="stat-label">'26 open source contributor</div></div>
     </div>
   </div>
@@ -557,23 +556,23 @@ footer {
       <div class="skill-group-name">Backend</div>
       <div class="skill-items">
         <span class="skill-item">FastAPI</span><span class="skill-item">Node.js</span>
-        <span class="skill-item">tRPC</span><span class="skill-item">WebSockets</span>
+        <span class="skill-item">WebSockets</span>
         <span class="skill-item">REST APIs</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">AI / ML</div>
       <div class="skill-items">
-        <span class="skill-item">LangChain</span><span class="skill-item">CrewAI</span>
+        <span class="skill-item">LangChain</span>
         <span class="skill-item">RAG</span><span class="skill-item">FAISS</span>
-        <span class="skill-item">scikit-learn</span><span class="skill-item">TensorFlow</span>
+        <span class="skill-item">scikit-learn</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">Databases</div>
       <div class="skill-items">
-        <span class="skill-item">PostgreSQL</span><span class="skill-item">MongoDB</span>
-        <span class="skill-item">Redis</span><span class="skill-item">SQLite</span>
+        <span class="skill-item">PostgreSQL</span>
+        <span class="skill-item">SQLite</span>
         <span class="skill-item">Weaviate</span>
       </div>
     </div>
@@ -582,7 +581,7 @@ footer {
       <div class="skill-items">
         <span class="skill-item">Docker</span><span class="skill-item">Git</span>
         <span class="skill-item">Prisma</span><span class="skill-item">pytest</span>
-        <span class="skill-item">Linux</span><span class="skill-item">JWT</span>
+        <span class="skill-item">Linux</span>
       </div>
     </div>
   </div>
@@ -597,7 +596,7 @@ footer {
     <div class="contact-btns reveal">
       <a href="mailto:aasrita.k24@iiits.in" class="btn btn-primary">aasrita.k24@iiits.in</a>
       <a href="https://github.com/Aasritha6" target="_blank" class="btn btn-ghost">GitHub</a>
-      <a href="https://linkedin.com/in/aasritha-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://linkedin.com/in/aasrita-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
     </div>
   </div>
 </section>
@@ -870,13 +869,6 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 // PROJECTS
 const PROJECTS = [
   {
-    name:'Forge',
-    gh:'https://github.com/Aasritha6/Forge',
-    live:null, private:false,
-    desc:'Multiplayer collaborative workspace with Y.js CRDT-based editing, Socket.io WebSocket server, Redis adapter, RAG-powered AI chat, and semantic document linking.',
-    tags:[['Next.js','teal'],['WebSockets','teal'],['Y.js CRDTs','gold'],['RAG','gold'],['Docker','dim']],
-  },
-  {
     name:'Helix-AI',
     gh:'https://github.com/Aasritha6/Helix-AI',
     live:null, private:false,
@@ -889,12 +881,6 @@ const PROJECTS = [
     live:'https://studychingu.streamlit.app', private:false,
     desc:'Live AI study assistant with CSP scheduling algorithm, forward-chaining rule engine, RAG over PDFs, and Groq/Llama-3.3-70B backend. Deployed on Streamlit Cloud.',
     tags:[['Groq / Llama','teal'],['RAG','teal'],['CSP Algorithm','gold'],['Streamlit','dim']],
-  },
-  {
-    name:'Hoshiko',
-    gh:null, live:null, private:true,
-    desc:'Immersive React/TypeScript SPA with canvas-based animated star fields, 3D Memory Galaxy view, constellation overlays, and Framer Motion multi-stage reveal sequences.',
-    tags:[['React','teal'],['TypeScript','teal'],['Canvas API','gold'],['Framer Motion','dim']],
   },
 ];
 
