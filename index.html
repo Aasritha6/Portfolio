@@ -872,15 +872,15 @@ const PROJECTS = [
     name:'Helix-AI',
     gh:'https://github.com/Aasritha6/Helix-AI',
     live:null, private:false,
-    desc:'Production multi-agent platform with FAISS RAG, FastAPI backend, CrewAI orchestration, dual memory system, and React/TypeScript metrics dashboard.',
-    tags:[['FastAPI','teal'],['LangChain','teal'],['FAISS','gold'],['Multi-Agent','gold'],['Docker','dim']],
+    desc:'Workflow engine that runs LLM steps (research, write, code, review) as a dependency graph, with parallel branches, retries and a reviewer that can send a draft back once. FAISS knowledge base, FastAPI service, and a Streamlit dashboard for tokens, cost and time per step.',
+    tags:[['Python','teal'],['FastAPI','teal'],['FAISS','gold'],['RAG','gold'],['Streamlit','dim']],
   },
   {
     name:'StudyChingu',
     gh:'https://github.com/Aasritha6/StudyChingu',
     live:'https://studychingu.streamlit.app', private:false,
-    desc:'Live AI study assistant with CSP scheduling algorithm, forward-chaining rule engine, RAG over PDFs, and Groq/Llama-3.3-70B backend. Deployed on Streamlit Cloud.',
-    tags:[['Groq / Llama','teal'],['RAG','teal'],['CSP Algorithm','gold'],['Streamlit','dim']],
+    desc:'Study assistant built in a team of three. Answers questions from uploaded notes using BM25 search and an LLM, and builds a timetable with a rule engine and a greedy scheduler that use quiz scores and exam dates.',
+    tags:[['Python','teal'],['Streamlit','teal'],['BM25','gold'],['Groq','gold'],['SQLite','dim']],
   },
 ];
 
