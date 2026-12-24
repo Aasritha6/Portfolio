@@ -49,3 +49,22 @@ def test_mouse_pointer_is_shown(browser):
         "[...document.querySelectorAll('*')].filter(e => getComputedStyle(e).cursor === 'none').length"
     )
     assert hidden == 0
+
+
+def test_card_links_stay_inside_the_card_text_on_small_phones(browser):
+    page = open_page(browser, 320)
+    for card in page.locator(".project-card").all():
+        text = card.locator(".project-desc").bounding_box()
+        links = card.locator(".project-links").bounding_box()
+        assert links["x"] + links["width"] <= text["x"] + text["width"] + 1
+
+
+def test_menu_does_not_cover_the_section_it_opens(browser):
+    page = open_page(browser, 375)
+    page.add_style_tag(content="html { scroll-behavior: auto !important; } .reveal { transition: none !important; }")
+    for name in ["about", "projects", "skills"]:
+        page.locator(f".nav-links a[href='#{name}']").click()
+        page.wait_for_timeout(300)
+        menu = page.locator("nav").bounding_box()
+        label = page.locator(f"#{name} .section-label").bounding_box()
+        assert label["y"] >= menu["y"] + menu["height"]
