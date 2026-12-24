@@ -104,7 +104,7 @@
   position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
   width: 48px; height: 48px; border-radius: 50%;
   border: 1px solid var(--border); background: var(--surface);
-  cursor: none; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
   font-size: 1.3rem; transition: all 0.3s ease;
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
@@ -112,13 +112,12 @@
 [data-theme="light"] .theme-toggle { background:#fff; border-color:#e0d8f8; box-shadow:0 4px 20px rgba(124,58,237,0.15); }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
 body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Space Grotesk', sans-serif;
   overflow-x: hidden;
-  cursor: none;
 }
 
 /* CURSOR */
@@ -165,7 +164,7 @@ nav {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem; color: var(--muted);
   text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase;
-  transition: color 0.2s; cursor: none;
+  transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--accent2); }
 
@@ -219,7 +218,7 @@ nav {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem; letter-spacing: 0.08em;
   text-decoration: none; border-radius: 3px;
-  transition: all 0.25s ease; cursor: none;
+  transition: all 0.25s ease;
 }
 .btn-primary {
   background: var(--accent); color: #fff;
@@ -318,7 +317,7 @@ section { padding: 7rem 4rem; position: relative; z-index: 1; }
 /* PROJECTS */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 1.5rem; max-width: 1200px;
 }
 
@@ -326,7 +325,7 @@ section { padding: 7rem 4rem; position: relative; z-index: 1; }
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 1.75rem;
   transition: all 0.3s ease; position: relative;
-  overflow: hidden; cursor: none;
+  overflow: hidden;
 }
 .project-card::before {
   content:''; position:absolute; top:0; left:0; right:0; height:2px;
@@ -343,6 +342,7 @@ section { padding: 7rem 4rem; position: relative; z-index: 1; }
 .project-top {
   display: flex; justify-content: space-between;
   align-items: flex-start; margin-bottom: 0.75rem;
+  flex-wrap: wrap; gap: 0.5rem;
 }
 .project-name {
   font-size: 1rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em;
@@ -352,7 +352,7 @@ section { padding: 7rem 4rem; position: relative; z-index: 1; }
   color: var(--muted); text-decoration: none;
   font-size: 0.75rem; font-family: 'JetBrains Mono', monospace;
   padding: 0.2rem 0.5rem; border: 1px solid var(--border);
-  border-radius: 3px; transition: all 0.2s; cursor: none;
+  border-radius: 3px; transition: all 0.2s;
 }
 .project-link:hover { color: var(--accent2); border-color: var(--accent2); }
 .project-link.private-badge {
@@ -445,8 +445,9 @@ footer {
 @keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
 
 @media(max-width:768px){
-  nav{padding:1.5rem 2rem;}
-  .nav-links{display:none;}
+  nav{padding:1rem 2rem;flex-wrap:wrap;gap:0.5rem 1.5rem;background:var(--nav-bg);}
+  .nav-links{gap:1rem;}
+  .nav-links a{font-size:0.68rem;letter-spacing:0.04em;}
   section{padding:5rem 2rem;}
   .hero{padding:0 2rem;}
   .about-layout{grid-template-columns:1fr;gap:3rem;}
@@ -487,13 +488,12 @@ footer {
       <span class="last">Aasrita</span>
     </h1>
     <p class="hero-desc">
-      Builds <strong>end to end</strong> — real-time systems, REST APIs,
-      React frontends, and AI-integrated backends.<br>
+      Builds AI apps and data projects in Python.<br>
       IIIT Sri City &nbsp;·&nbsp; AI &amp; Data Science &nbsp;·&nbsp; <strong>GSSoC '26</strong>
     </p>
     <div class="hero-cta">
       <a href="https://github.com/Aasritha6" target="_blank" class="btn btn-primary">GitHub →</a>
-      <a href="https://linkedin.com/in/aasritha-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://linkedin.com/in/aasrita-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
       <a href="mailto:aasrita.k24@iiits.in" class="btn btn-ghost">Email</a>
     </div>
   </div>
@@ -507,15 +507,14 @@ footer {
   <h2 class="section-title reveal">Who I am</h2>
   <div class="about-layout">
     <div class="about-text reveal">
-      <p>Second-year student at <strong>IIIT Sri City</strong> studying AI and Data Science. I build things that work — from multiplayer real-time apps to multi-agent AI systems.</p>
+      <p>Third-year student at <strong>IIIT Sri City</strong> studying AI and Data Science. I build things that work — from AI agent workflows to market-data analysis.</p>
       <p>I gravitate toward <strong>problems with real engineering depth</strong> — not just scaffolding APIs, but thinking about system design, data flow, and architecture.</p>
       <p>Currently exploring ML and data science, with an <strong>ongoing research project</strong> in the works. Contributing to open source through <strong>GSSoC '26</strong> — writing real PRs in real codebases.</p>
       <p>I like products that are actually useful, systems that are actually interesting, and code that doesn't fall apart.</p>
     </div>
     <div class="about-sidebar reveal">
-      <div class="stat-card"><div class="stat-num">8.3</div><div class="stat-label">CGPA / 10 · Sem 3</div></div>
-      <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">shipped projects</div></div>
-      <div class="stat-card"><div class="stat-num">2nd</div><div class="stat-label">Women's Track · Web3SSH</div></div>
+      <div class="stat-card"><div class="stat-num">8.43</div><div class="stat-label">CGPA / 10 · Sem 4</div></div>
+      <div class="stat-card"><div class="stat-num">2nd Runner-Up</div><div class="stat-label">Women's Track · Web3SSH</div></div>
       <div class="stat-card"><div class="stat-num">GSSoC</div><div class="stat-label">'26 open source contributor</div></div>
     </div>
   </div>
@@ -549,40 +548,36 @@ footer {
       <div class="skill-group-name">Frontend</div>
       <div class="skill-items">
         <span class="skill-item">React</span><span class="skill-item">Next.js</span>
-        <span class="skill-item">Tailwind</span><span class="skill-item">Framer Motion</span>
-        <span class="skill-item">Vite</span>
+        <span class="skill-item">Tailwind</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">Backend</div>
       <div class="skill-items">
         <span class="skill-item">FastAPI</span><span class="skill-item">Node.js</span>
-        <span class="skill-item">tRPC</span><span class="skill-item">WebSockets</span>
         <span class="skill-item">REST APIs</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">AI / ML</div>
       <div class="skill-items">
-        <span class="skill-item">LangChain</span><span class="skill-item">CrewAI</span>
+        <span class="skill-item">LangChain</span>
         <span class="skill-item">RAG</span><span class="skill-item">FAISS</span>
-        <span class="skill-item">scikit-learn</span><span class="skill-item">TensorFlow</span>
+        <span class="skill-item">scikit-learn</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">Databases</div>
       <div class="skill-items">
-        <span class="skill-item">PostgreSQL</span><span class="skill-item">MongoDB</span>
-        <span class="skill-item">Redis</span><span class="skill-item">SQLite</span>
-        <span class="skill-item">Weaviate</span>
+        <span class="skill-item">SQLite</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">Tools</div>
       <div class="skill-items">
         <span class="skill-item">Docker</span><span class="skill-item">Git</span>
-        <span class="skill-item">Prisma</span><span class="skill-item">pytest</span>
-        <span class="skill-item">Linux</span><span class="skill-item">JWT</span>
+        <span class="skill-item">pytest</span>
+        <span class="skill-item">Linux</span>
       </div>
     </div>
   </div>
@@ -597,7 +592,7 @@ footer {
     <div class="contact-btns reveal">
       <a href="mailto:aasrita.k24@iiits.in" class="btn btn-primary">aasrita.k24@iiits.in</a>
       <a href="https://github.com/Aasritha6" target="_blank" class="btn btn-ghost">GitHub</a>
-      <a href="https://linkedin.com/in/aasritha-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://linkedin.com/in/aasrita-kota-930a2b323" target="_blank" class="btn btn-ghost">LinkedIn</a>
     </div>
   </div>
 </section>
@@ -870,31 +865,32 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 // PROJECTS
 const PROJECTS = [
   {
-    name:'Forge',
-    gh:'https://github.com/Aasritha6/Forge',
+    name:'LLM Workflow Engine',
+    gh:'https://github.com/Aasritha6/llm-workflow-engine',
     live:null, private:false,
-    desc:'Multiplayer collaborative workspace with Y.js CRDT-based editing, Socket.io WebSocket server, Redis adapter, RAG-powered AI chat, and semantic document linking.',
-    tags:[['Next.js','teal'],['WebSockets','teal'],['Y.js CRDTs','gold'],['RAG','gold'],['Docker','dim']],
+    desc:'Workflow engine that runs LLM steps (research, write, code, review) as a dependency graph, with parallel branches, retries and a reviewer that can send a draft back once. FAISS knowledge base, FastAPI service, and a Streamlit dashboard for tokens, cost and time per step.',
+    tags:[['Python','teal'],['FastAPI','teal'],['FAISS','gold'],['RAG','gold'],['Streamlit','dim']],
   },
   {
-    name:'Helix-AI',
-    gh:'https://github.com/Aasritha6/Helix-AI',
+    name:'AI Study Assistant',
+    gh:'https://github.com/Aasritha6/ai-study-assistant',
     live:null, private:false,
-    desc:'Production multi-agent platform with FAISS RAG, FastAPI backend, CrewAI orchestration, dual memory system, and React/TypeScript metrics dashboard.',
-    tags:[['FastAPI','teal'],['LangChain','teal'],['FAISS','gold'],['Multi-Agent','gold'],['Docker','dim']],
+    desc:'Study assistant built in a team of three. Answers questions from uploaded notes using BM25 search and an LLM, and builds a timetable with a rule engine and a greedy scheduler that use quiz scores and exam dates.',
+    tags:[['Python','teal'],['Streamlit','teal'],['BM25','gold'],['Groq','gold'],['SQLite','dim']],
   },
   {
-    name:'StudyChingu',
-    gh:'https://github.com/Aasritha6/StudyChingu',
-    live:'https://studychingu.streamlit.app', private:false,
-    desc:'Live AI study assistant with CSP scheduling algorithm, forward-chaining rule engine, RAG over PDFs, and Groq/Llama-3.3-70B backend. Deployed on Streamlit Cloud.',
-    tags:[['Groq / Llama','teal'],['RAG','teal'],['CSP Algorithm','gold'],['Streamlit','dim']],
+    name:'Customer Support Agent',
+    gh:'https://github.com/Aasritha6/customer-support-agent',
+    live:null, private:false,
+    desc:'Support bot for a fictional cloud monitoring company. Four agents (triage, technical, billing, escalation) answer from a 20-article knowledge base, approve simple refunds, and pass the rest to a human queue. The same charge cannot be refunded twice, even after a restart.',
+    tags:[['Python','teal'],['Streamlit','teal'],['ChromaDB','gold'],['BM25','gold'],['SQLite','dim']],
   },
   {
-    name:'Hoshiko',
-    gh:null, live:null, private:true,
-    desc:'Immersive React/TypeScript SPA with canvas-based animated star fields, 3D Memory Galaxy view, constellation overlays, and Framer Motion multi-stage reveal sequences.',
-    tags:[['React','teal'],['TypeScript','teal'],['Canvas API','gold'],['Framer Motion','dim']],
+    name:'S&amp;P 500 Volatility Prediction',
+    gh:'https://github.com/Aasritha6/sp500-volatility-prediction',
+    live:null, private:false,
+    desc:'Walk-forward test of whether price history predicts S&amp;P 500 volatility better than VIX. On this data it does not: VIX alone gets an AUC of 0.875 and the best model gets 0.850. Includes leakage tests and block-bootstrap intervals.',
+    tags:[['Python','teal'],['Logistic regression','gold'],['Gradient boosting','gold'],['Block bootstrap','dim']],
   },
 ];
 
