@@ -76,3 +76,8 @@ def test_old_project_names_are_gone():
 def test_hero_line():
     assert "Builds AI apps and data projects in Python." in PAGE
     assert "real-time systems" not in PAGE
+
+
+def test_job_title():
+    assert '<div class="hero-eyebrow">AI Engineer</div>' in PAGE
+    assert "Full-Stack" not in PAGE
