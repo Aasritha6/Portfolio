@@ -29,10 +29,21 @@ def test_unsupported_claims_are_gone():
 
 
 def test_unsupported_skills_are_gone():
-    for skill in ["TensorFlow", "MongoDB", "CrewAI", "tRPC", "Redis", "JWT"]:
+    for skill in ["TensorFlow", "MongoDB", "CrewAI", "tRPC", "Redis", "JWT",
+                  "Prisma", "Framer Motion", "Weaviate", "WebSockets", "PostgreSQL", "Vite"]:
         assert skill not in PAGE, skill
 
 
-def test_axiom_copy_is_not_deployed():
-    ignored = (ROOT / ".vercelignore").read_text().split()
-    assert "axiom" in ignored
+def test_kept_skills_are_listed():
+    for skill in ["Java", "C++", "Node.js"]:
+        assert f">{skill}<" in PAGE, skill
+
+
+def test_axiom_copy_is_gone():
+    assert not (ROOT / "axiom").exists()
+
+
+def test_every_project_has_a_card():
+    for name in ["Helix-AI", "StudyChingu", "clouddash", "DataScience"]:
+        assert f"name:'{name}'" in PAGE, name
+        assert f"gh:'https://github.com/Aasritha6/{name}'" in PAGE, name

@@ -549,15 +549,13 @@ footer {
       <div class="skill-group-name">Frontend</div>
       <div class="skill-items">
         <span class="skill-item">React</span><span class="skill-item">Next.js</span>
-        <span class="skill-item">Tailwind</span><span class="skill-item">Framer Motion</span>
-        <span class="skill-item">Vite</span>
+        <span class="skill-item">Tailwind</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">Backend</div>
       <div class="skill-items">
         <span class="skill-item">FastAPI</span><span class="skill-item">Node.js</span>
-        <span class="skill-item">WebSockets</span>
         <span class="skill-item">REST APIs</span>
       </div>
     </div>
@@ -572,16 +570,14 @@ footer {
     <div class="skill-group">
       <div class="skill-group-name">Databases</div>
       <div class="skill-items">
-        <span class="skill-item">PostgreSQL</span>
         <span class="skill-item">SQLite</span>
-        <span class="skill-item">Weaviate</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">Tools</div>
       <div class="skill-items">
         <span class="skill-item">Docker</span><span class="skill-item">Git</span>
-        <span class="skill-item">Prisma</span><span class="skill-item">pytest</span>
+        <span class="skill-item">pytest</span>
         <span class="skill-item">Linux</span>
       </div>
     </div>
@@ -882,6 +878,20 @@ const PROJECTS = [
     live:'https://studychingu.streamlit.app', private:false,
     desc:'Study assistant built in a team of three. Answers questions from uploaded notes using BM25 search and an LLM, and builds a timetable with a rule engine and a greedy scheduler that use quiz scores and exam dates.',
     tags:[['Python','teal'],['Streamlit','teal'],['BM25','gold'],['Groq','gold'],['SQLite','dim']],
+  },
+  {
+    name:'clouddash',
+    gh:'https://github.com/Aasritha6/clouddash',
+    live:null, private:false,
+    desc:'Support bot for a fictional cloud monitoring company. Four agents (triage, technical, billing, escalation) answer from a 20-article knowledge base, approve simple refunds, and pass the rest to a human queue. The same charge cannot be refunded twice, even after a restart.',
+    tags:[['Python','teal'],['Streamlit','teal'],['ChromaDB','gold'],['BM25','gold'],['SQLite','dim']],
+  },
+  {
+    name:'DataScience',
+    gh:'https://github.com/Aasritha6/DataScience',
+    live:null, private:false,
+    desc:'Walk-forward test of whether price history predicts S&amp;P 500 volatility better than VIX. On this data it does not: VIX alone gets an AUC of 0.875 and the best model gets 0.850. Includes leakage tests and block-bootstrap intervals.',
+    tags:[['Python','teal'],['Logistic regression','gold'],['Gradient boosting','gold'],['Block bootstrap','dim']],
   },
 ];
 
