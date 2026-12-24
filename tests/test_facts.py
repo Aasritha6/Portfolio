@@ -49,10 +49,23 @@ def test_every_project_has_a_card():
         "AI Study Assistant": "ai-study-assistant",
         "Customer Support Agent": "customer-support-agent",
         "S&amp;P 500 Volatility Prediction": "sp500-volatility-prediction",
+        "Rental Scam Checker": "rental-scam-checker/tree/fix/resume",
     }
     for name, repo in projects.items():
         assert f"name:'{name}'" in PAGE, name
         assert f"gh:'https://github.com/Aasritha6/{repo}'" in PAGE, repo
+
+
+def test_every_card_links_to_its_live_app():
+    for link in ["https://llm-workflow-engine.onrender.com", "https://ai-study-assistant-i1x3.onrender.com",
+                 "https://customer-support-agent-44ka.onrender.com", "https://sp500-volatility-prediction.onrender.com",
+                 "https://rental-scam-checker.onrender.com"]:
+        assert f"live:'{link}'" in PAGE, link
+    assert "live:null" not in PAGE
+
+
+def test_refund_claim_matches_the_live_app():
+    assert "even after a restart" not in PAGE
 
 
 def test_old_project_names_are_gone():
