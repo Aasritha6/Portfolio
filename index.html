@@ -488,8 +488,7 @@ footer {
       <span class="last">Aasrita</span>
     </h1>
     <p class="hero-desc">
-      Builds <strong>end to end</strong> — real-time systems, REST APIs,
-      React frontends, and AI-integrated backends.<br>
+      Builds AI apps and data projects in Python.<br>
       IIIT Sri City &nbsp;·&nbsp; AI &amp; Data Science &nbsp;·&nbsp; <strong>GSSoC '26</strong>
     </p>
     <div class="hero-cta">
@@ -866,29 +865,29 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 // PROJECTS
 const PROJECTS = [
   {
-    name:'Helix-AI',
-    gh:'https://github.com/Aasritha6/Helix-AI',
+    name:'LLM Workflow Engine',
+    gh:'https://github.com/Aasritha6/llm-workflow-engine',
     live:null, private:false,
     desc:'Workflow engine that runs LLM steps (research, write, code, review) as a dependency graph, with parallel branches, retries and a reviewer that can send a draft back once. FAISS knowledge base, FastAPI service, and a Streamlit dashboard for tokens, cost and time per step.',
     tags:[['Python','teal'],['FastAPI','teal'],['FAISS','gold'],['RAG','gold'],['Streamlit','dim']],
   },
   {
-    name:'StudyChingu',
-    gh:'https://github.com/Aasritha6/StudyChingu',
-    live:'https://studychingu.streamlit.app', private:false,
+    name:'AI Study Assistant',
+    gh:'https://github.com/Aasritha6/ai-study-assistant',
+    live:null, private:false,
     desc:'Study assistant built in a team of three. Answers questions from uploaded notes using BM25 search and an LLM, and builds a timetable with a rule engine and a greedy scheduler that use quiz scores and exam dates.',
     tags:[['Python','teal'],['Streamlit','teal'],['BM25','gold'],['Groq','gold'],['SQLite','dim']],
   },
   {
-    name:'clouddash',
-    gh:'https://github.com/Aasritha6/clouddash',
+    name:'Customer Support Agent',
+    gh:'https://github.com/Aasritha6/customer-support-agent',
     live:null, private:false,
     desc:'Support bot for a fictional cloud monitoring company. Four agents (triage, technical, billing, escalation) answer from a 20-article knowledge base, approve simple refunds, and pass the rest to a human queue. The same charge cannot be refunded twice, even after a restart.',
     tags:[['Python','teal'],['Streamlit','teal'],['ChromaDB','gold'],['BM25','gold'],['SQLite','dim']],
   },
   {
-    name:'DataScience',
-    gh:'https://github.com/Aasritha6/DataScience',
+    name:'S&amp;P 500 Volatility Prediction',
+    gh:'https://github.com/Aasritha6/sp500-volatility-prediction',
     live:null, private:false,
     desc:'Walk-forward test of whether price history predicts S&amp;P 500 volatility better than VIX. On this data it does not: VIX alone gets an AUC of 0.875 and the best model gets 0.850. Includes leakage tests and block-bootstrap intervals.',
     tags:[['Python','teal'],['Logistic regression','gold'],['Gradient boosting','gold'],['Block bootstrap','dim']],

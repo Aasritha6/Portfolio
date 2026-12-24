@@ -44,6 +44,22 @@ def test_axiom_copy_is_gone():
 
 
 def test_every_project_has_a_card():
-    for name in ["Helix-AI", "StudyChingu", "clouddash", "DataScience"]:
+    projects = {
+        "LLM Workflow Engine": "llm-workflow-engine",
+        "AI Study Assistant": "ai-study-assistant",
+        "Customer Support Agent": "customer-support-agent",
+        "S&amp;P 500 Volatility Prediction": "sp500-volatility-prediction",
+    }
+    for name, repo in projects.items():
         assert f"name:'{name}'" in PAGE, name
-        assert f"gh:'https://github.com/Aasritha6/{name}'" in PAGE, name
+        assert f"gh:'https://github.com/Aasritha6/{repo}'" in PAGE, repo
+
+
+def test_old_project_names_are_gone():
+    for name in ["Helix", "StudyChingu", "studychingu", "clouddash", "DataScience"]:
+        assert name not in PAGE, name
+
+
+def test_hero_line():
+    assert "Builds AI apps and data projects in Python." in PAGE
+    assert "real-time systems" not in PAGE
