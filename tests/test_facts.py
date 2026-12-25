@@ -49,7 +49,7 @@ def test_every_project_has_a_card():
         "AI Study Assistant": "ai-study-assistant",
         "Customer Support Agent": "customer-support-agent",
         "S&amp;P 500 Volatility Prediction": "sp500-volatility-prediction",
-        "Rental Scam Checker": "rental-scam-checker/tree/fix/resume",
+        "Rental Scam Checker": "rental-scam-checker",
     }
     for name, repo in projects.items():
         assert f"name:'{name}'" in PAGE, name

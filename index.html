@@ -894,10 +894,10 @@ const PROJECTS = [
   },
   {
     name:'Rental Scam Checker',
-    gh:'https://github.com/Aasritha6/rental-scam-checker/tree/fix/resume',
+    gh:'https://github.com/Aasritha6/rental-scam-checker',
     live:'https://rental-scam-checker.onrender.com', private:false,
-    desc:'Checks an Indian rental listing for common scam signs: the wording, the rent against the area, complaints about the phone number, and copied descriptions. Fixed rules decide the score; Gemini only fills in missing details and explains the result. On 70 made-up test messages the wording rules had a precision of 0.93 and a recall of 0.40.',
-    tags:[['Python','teal'],['Streamlit','teal'],['Regex rules','gold'],['Gemini','gold'],['asyncio','dim']],
+    desc:'Checks an Indian rental listing for common scam signs: the wording, the rent against the area, complaints about the phone number, and copied descriptions. Fixed rules set the score, with a small trained model and Gemini as extra readers of the message. On 52 made-up test messages, the rules and model had a precision of 0.94 and a recall of 0.67.',
+    tags:[['Python','teal'],['Streamlit','teal'],['scikit-learn','gold'],['Gemini','gold'],['asyncio','dim']],
   },
 ];
 

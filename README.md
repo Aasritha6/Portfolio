@@ -13,7 +13,7 @@ My personal site: one static `index.html`, hosted on Vercel at
 | AI Study Assistant | [repo](https://github.com/Aasritha6/ai-study-assistant) | [demo](https://ai-study-assistant-i1x3.onrender.com) |
 | Customer Support Agent | [repo](https://github.com/Aasritha6/customer-support-agent) | [demo](https://customer-support-agent-44ka.onrender.com) |
 | S&P 500 Volatility Prediction | [repo](https://github.com/Aasritha6/sp500-volatility-prediction) | [demo](https://sp500-volatility-prediction.onrender.com) |
-| Rental Scam Checker | [repo](https://github.com/Aasritha6/rental-scam-checker/tree/fix/resume) | [demo](https://rental-scam-checker.onrender.com) |
+| Rental Scam Checker | [repo](https://github.com/Aasritha6/rental-scam-checker) | [demo](https://rental-scam-checker.onrender.com) |
 
 The demos run on a free server, so the first load can take a minute.
 
